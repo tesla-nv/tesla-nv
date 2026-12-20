@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#1ec8ff" stroke-width="1" stroke-opacity=".10"/>
+    </pattern>
+    <pattern id="gridBig" width="240" height="240" patternUnits="userSpaceOnUse">
+      <path d="M240 0H0V240" fill="none" stroke="#35d4ff" stroke-width="1.2" stroke-opacity=".14"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bokeh" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <linearGradient id="boltGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf8ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#49b6ff" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- сетка-схема -->
+  <rect width="1200" height="1200" fill="url(#grid)"/>
+  <rect width="1200" height="1200" fill="url(#gridBig)"/>
+
+  <!-- размытые силуэты на заднем плане (боке) -->
+  <g filter="url(#bokeh)" opacity=".55">
+    <rect x="40" y="820" width="150" height="320" rx="14" fill="#00142c"/>
+    <rect x="210" y="900" width="90" height="240" rx="12" fill="#00172f"/>
+    <rect x="880" y="860" width="120" height="280" rx="14" fill="#00142c"/>
+    <rect x="1020" y="930" width="140" height="230" rx="12" fill="#001730"/>
+    <rect x="520" y="1040" width="180" height="120" rx="16" fill="#001833"/>
+  </g>
+
+  <!-- дорожки печатной платы -->
+  <g fill="none" stroke="#2fd0ff" stroke-width="2" stroke-opacity=".26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 180 H130 L170 140 H300"/>
+    <path d="M300 140 V80 H420"/>
+    <path d="M170 140 L210 180 H360 V260 H520"/>
+    <path d="M520 260 H640 L680 220 H860"/>
+    <path d="M860 220 V120 H1000 L1040 80 H1200"/>
+    <path d="M0 520 H110 L150 480 H280 V420 H360"/>
+    <path d="M280 420 L320 460 H470"/>
+    <path d="M470 460 H600 L640 500 H780"/>
+    <path d="M780 500 L820 460 H960 V540 H1080"/>
+    <path d="M1080 540 H1200"/>
+    <path d="M60 1200 V1100 L100 1060 H200"/>
+    <path d="M200 1060 V980 H330 L370 1020 H500"/>
+    <path d="M700 1200 V1120 L740 1080 H880 L920 1120 H1200"/>
+    <path d="M920 1120 V1020 H1040"/>
+  </g>
+  <g fill="#35d4ff" fill-opacity=".4">
+    <circle cx="300" cy="140" r="4"/><circle cx="420" cy="80" r="4"/><circle cx="520" cy="260" r="4"/>
+    <circle cx="860" cy="220" r="4"/><circle cx="1000" cy="120" r="4"/><circle cx="1200" cy="80" r="4"/>
+    <circle cx="280" cy="420" r="4"/><circle cx="470" cy="460" r="4"/><circle cx="780" cy="500" r="4"/>
+    <circle cx="960" cy="460" r="4"/><circle cx="1080" cy="540" r="4"/><circle cx="200" cy="1060" r="4"/>
+    <circle cx="330" cy="980" r="4"/><circle cx="500" cy="1020" r="4"/><circle cx="880" cy="1080" r="4"/>
+    <circle cx="1040" cy="1020" r="4"/><circle cx="0" cy="180" r="4"/><circle cx="0" cy="520" r="4"/>
+  </g>
+
+  <!-- молнии -->
+  <g filter="url(#glow)" fill="none" stroke="url(#boltGrad)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M330 640 L300 760 L340 760 L290 900 L350 860 L320 1000"/>
+    <path d="M900 620 L880 720 L918 716 L872 840 L930 800 L900 920"/>
+    <path d="M620 60 L600 150 L626 148 L596 240"/>
+    <path d="M1080 760 L1058 850 L1090 845 L1060 950"/>
+  </g>
+  <!-- короткие разряды -->
+  <g filter="url(#glow)" fill="none" stroke="#9fe6ff" stroke-width="2" stroke-opacity=".7" stroke-linecap="round">
+    <path d="M120 700 L150 730 L140 760"/>
+    <path d="M760 1000 L790 980 L820 1000"/>
+    <path d="M520 180 L550 200"/>
+    <path d="M1140 380 L1160 410 L1150 440"/>
+    <path d="M60 380 L90 400"/>
+    <path d="M680 420 L700 450 L690 480"/>
+  </g>
+</svg>
