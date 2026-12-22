@@ -1,1 +1,3 @@
-VXNlci1hZ2VudDogKgpBbGxvdzogLwpTaXRlbWFwOiBodHRwczovL3Rlc2xhLW52LnJ1L3NpdGVtYXAueG1s
+User-agent: *
+Allow: /
+Sitemap: https://tesla-nv.ru/sitemap.xml
