@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полезные советы: как подобрать аккумулятор и рассчитать время работы — ТЭСЛА-НВ</title>
+  <meta name="description" content="Полезные советы по аккумуляторам: формулы подбора ёмкости и тока BMS, схемы сборки 3S–7S, таблица напряжений Li-ion, расчёт времени работы, правила хранения и зарядки. ТЭСЛА-НВ, Нижневартовск.">
+  <meta name="robots" content="index, follow"><meta name="author" content="Анатолий Сергеев">
+  <meta name="yandex-verification" content="718a35243a318f63">
+  <link rel="canonical" href="https://tesla-nv.ru/sovety/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Полезные советы по аккумуляторам — ТЭСЛА-НВ">
+  <meta property="og:description" content="Формулы подбора аккумулятора, схемы сборки, таблица напряжений Li-ion и правила ухода.">
+  <meta property="og:url" content="https://tesla-nv.ru/sovety/">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Полезные советы по аккумуляторам: формулы подбора и схемы","description":"Формулы подбора аккумулятора, схемы сборки, таблица напряжений Li-ion, расчёт времени работы и правила ухода.","author":{"@type":"Person","name":"Анатолий Сергеев"},"publisher":{"@type":"Organization","name":"ТЭСЛА-НВ"},"mainEntityOfPage":"https://tesla-nv.ru/sovety/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно ли поставить аккумулятор большей ёмкости?","acceptedAnswer":{"@type":"Answer","text":"Да, если совпадают напряжение, типоразмер ячеек и плата BMS выдерживает ток нагрузки. Ёмкость возрастёт, а время работы увеличится."}},{"@type":"Question","name":"Почему аккумулятор вздулся?","acceptedAnswer":{"@type":"Answer","text":"Чаще всего из-за старения, перезаряда, переразряда или перегрева. Вздутый аккумулятор использовать нельзя — нужна диагностика и замена ячеек."}},{"@type":"Question","name":"Сколько служит литий-ионный аккумулятор?","acceptedAnswer":{"@type":"Answer","text":"Обычно 300–800 циклов заряда-разряда или 2–5 лет. Срок сокращают мороз, глубокий разряд и хранение полностью заряженным."}},{"@type":"Question","name":"Сколько стоит диагностика?","acceptedAnswer":{"@type":"Answer","text":"Диагностика — от 500 ₽ в зависимости от сложности. Консультация платная — или читайте полезные советы на сайте."}}]}</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; m[i].l=1*new Date(); for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }} k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a) })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115162491', 'ym'); ym(115162491, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115162491" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<style>
+.sov-hero{background:linear-gradient(160deg,#07080f 0%,#0a0e26 60%,#0d2b3a 100%);color:#eaf6ff;padding:46px 0 40px}
+.sov-hero .crumbs{color:#9fb3c8;font-size:14px;margin-bottom:14px}
+.sov-hero .crumbs a{color:#9fb3c8;text-decoration:none}
+.sov-hero h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 14px;color:#fff}
+.sov-hero .lead{max-width:820px;color:#cfe2f3;font-size:18px}
+.sov-hero .hero-points{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:18px 0 0}
+.sov-hero .hero-points li{background:rgba(52,211,255,.12);border:1px solid rgba(52,211,255,.35);border-radius:999px;padding:6px 14px;font-size:14px;color:#dff6ff}
+.sov-toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.sov-toc a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px;color:#0b4a63;font-weight:600}
+.sov-toc a:hover{border-color:var(--accent);color:#00769b}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.formula{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;box-shadow:0 6px 18px rgba(10,14,38,.05)}
+.formula .fx{font-family:Consolas,"Courier New",monospace;font-size:19px;font-weight:700;color:#05344a;margin:2px 0 6px}
+.formula .tt{font-size:14px;color:#3a4a63;margin:0}
+.formula .ex{font-size:13px;color:#5a6b85;margin:8px 0 0;border-top:1px dashed #d5dfee;padding-top:8px}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;box-shadow:0 6px 18px rgba(10,14,38,.05);overflow-x:auto}
+.diagram figcaption{font-size:14px;color:#4b5675;margin-top:8px}
+.diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px;margin:14px 0;box-shadow:0 6px 18px rgba(10,14,38,.05)}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{background:#0a0e26;color:#eaf6ff;font-weight:600;font-size:14px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto}
+.tip-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.tip-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(10,14,38,.05)}
+.tip-card h3{margin:0 0 8px;font-size:18px;color:#05344a}
+.tip-card p{margin:0;font-size:15px;color:#33415c}
+.note-warn{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f59e0b;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:15px;color:#7c3a00}
+.sov-steps{counter-reset:st;list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.sov-steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;box-shadow:0 6px 18px rgba(10,14,38,.05)}
+.sov-steps li:before{counter-increment:st;content:counter(st);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#003a52;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media(max-width:640px){.tbl{font-size:13px}.tbl th,.tbl td{padding:7px 8px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/logo.jpg" alt="Логотип ТЭСЛА-НВ" width="44" height="44">
+      <span class="brand-text">
+        <strong>ТЭСЛА-НВ</strong>
+        <small>ремонт аккумуляторов, электрооборудования и электроники</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="/#services">Услуги</a>
+      <a href="/#how">Как работаем</a>
+      <a href="/sovety/">Советы</a>
+      <a href="/#reviews">Отзывы</a>
+      <a href="/#faq">Вопросы</a>
+      <a href="/#contacts">Контакты</a>
+    </nav>
+    <a class="header-phone" href="tel:+79129381732">+7 912 938-17-32</a>
+  </div>
+</header>
+
+<main>
+  <section class="sov-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> <span>/</span> <span>Полезные советы</span></nav>
+      <h1>Полезные советы: как подобрать аккумулятор и рассчитать время работы</h1>
+      <p class="lead">Формулы, схемы и таблицы от инженеров ТЭСЛА-НВ. Они помогут понять, из чего состоит аккумуляторная сборка, какую ёмкость и плату защиты выбрать под вашу технику и сколько она проработает от одного заряда.</p>
+      <ul class="hero-points">
+        <li>Формулы подбора</li>
+        <li>Схемы 3S–7S</li>
+        <li>Таблица напряжений Li-ion</li>
+        <li>Уход и хранение</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow prose">
+      <ul class="sov-toc">
+        <li><a href="#formula">Формулы подбора</a></li>
+        <li><a href="#schemes">Схемы сборки</a></li>
+        <li><a href="#voltage">Напряжения Li-ion</a></li>
+        <li><a href="#choose">Подбор за 5 шагов</a></li>
+        <li><a href="#care">Зарядка и хранение</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ul>
+
+      <h2 id="device">Из чего состоит аккумуляторная сборка</h2>
+      <p>Аккумуляторная батарея инструмента или техники — это не одна «банка», а сборка: ячейки (обычно Li-ion 18650, 21700 или литий-полимерные), плата защиты BMS и разъём. Ячейки соединяют последовательно и параллельно, чтобы получить нужное напряжение и ёмкость.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 820 200" role="img" aria-label="Схема: ячейки, плата BMS, нагрузка и зарядное устройство">
+          <defs>
+            <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#0a7ea4"/></marker>
+          </defs>
+          <rect x="10" y="50" width="190" height="100" rx="14" fill="#eef9ff" stroke="#34d3ff" stroke-width="2"/>
+          <text x="105" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#05344a">Ячейки</text>
+          <text x="105" y="104" text-anchor="middle" font-size="13" fill="#3a4a63">18650 / 21700 / LiPo</text>
+          <text x="105" y="126" text-anchor="middle" font-size="13" fill="#3a4a63">Ns последовательно × Np параллельно</text>
+          <line x1="200" y1="100" x2="270" y2="100" stroke="#0a7ea4" stroke-width="3" marker-end="url(#ar)"/>
+          <rect x="275" y="50" width="190" height="100" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+          <text x="370" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#7c3a00">Плата BMS</text>
+          <text x="370" y="104" text-anchor="middle" font-size="13" fill="#7c3a00">защита от перезаряда,</text>
+          <text x="370" y="122" text-anchor="middle" font-size="13" fill="#7c3a00">переразряда и КЗ, балансировка</text>
+          <line x1="465" y1="100" x2="535" y2="100" stroke="#0a7ea4" stroke-width="3" marker-end="url(#ar)"/>
+          <rect x="540" y="50" width="125" height="100" rx="14" fill="#eef9ff" stroke="#34d3ff" stroke-width="2"/>
+          <text x="602" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#05344a">Разъём</text>
+          <text x="602" y="110" text-anchor="middle" font-size="13" fill="#3a4a63">нагрузка /</text>
+          <text x="602" y="128" text-anchor="middle" font-size="13" fill="#3a4a63">зарядное</text>
+          <text x="720" y="104" text-anchor="middle" font-size="12" fill="#5a6b85">ЗУ — только</text>
+          <text x="720" y="120" text-anchor="middle" font-size="12" fill="#5a6b85">с контролем тока</text>
+          <text x="720" y="136" text-anchor="middle" font-size="12" fill="#5a6b85">и напряжения (CC/CV)</text>
+        </svg>
+        <figcaption>Рис. 1. Путь энергии: ячейки → плата защиты BMS → разъём → нагрузка или зарядное устройство.</figcaption>
+      </figure>
+
+      <h2 id="formula">Формулы подбора аккумулятора</h2>
+      <p>Этих семи формул достаточно, чтобы самостоятельно оценить сборку. Обозначения: <strong>U</strong> — напряжение (В), <strong>P</strong> — мощность (Вт), <strong>I</strong> — ток (А), <strong>C</strong> — ёмкость (А·ч), <strong>t</strong> — время работы (ч), <strong>η</strong> — КПД (для инструмента и моторов примерно 0,85).</p>
+
+      <div class="formula-grid">
+        <div class="formula"><p class="tt">Ток нагрузки</p><div class="fx">I = P / U</div><p class="tt">Зная мощность и напряжение, получаем ток, который должна держать сборка и плата защиты.</p><p class="ex">700 Вт / 18 В ≈ 39 А</p></div>
+        <div class="formula"><p class="tt">Напряжение сборки</p><div class="fx">U = 3,7 В × Ns</div><p class="tt">Ns — число ячеек последовательно. 3S ≈ 11,1 В, 5S ≈ 18,5 В, 7S ≈ 25,9 В.</p><p class="ex">18 В: Ns = 5 → 5 × 3,7 = 18,5 В</p></div>
+        <div class="formula"><p class="tt">Ёмкость сборки</p><div class="fx">C = C<sub>яч</sub> × Np</div><p class="tt">Np — число параллельных ветвей. Ёмкость складывается, напряжение остаётся прежним.</p><p class="ex">2 × 4000 мА·ч = 8 А·ч</p></div>
+        <div class="formula"><p class="tt">Время работы</p><div class="fx">t = C × U × η / P</div><p class="tt">Сколько проработает аккумулятор от одного заряда при средней нагрузке.</p><p class="ex">8 А·ч × 18,5 В × 0,85 / 300 Вт ≈ 0,42 ч ≈ 25 мин</p></div>
+        <div class="formula"><p class="tt">Нужная ёмкость</p><div class="fx">C = P × t / (U × η)</div><p class="tt">Обратная задача: какую ёмкость взять, чтобы техника работала заданное время.</p><p class="ex">300 Вт × 1 ч / (18,5 В × 0,85) ≈ 19 А·ч</p></div>
+        <div class="formula"><p class="tt">Число ячеек</p><div class="fx">N = Ns × Np</div><p class="tt">Всего ячеек в сборке. Для 5S2P: 5 × 2 = 10 ячеек.</p><p class="ex">5S2P из 21700 4000 мА·ч = 18,5 В, 8 А·ч</p></div>
+        <div class="formula"><p class="tt">Ток платы BMS</p><div class="fx">I<sub>BMS</sub> ≥ 1,5 × P<sub>макс</sub> / U<sub>мин</sub></div><p class="tt">Плата защиты должна выдерживать пусковой ток. U<sub>мин</sub> ≈ 3,0 В × Ns.</p><p class="ex">При 700 Вт: 1,5 × 700 / 15 ≈ 70 А</p></div>
+      </div>
+
+      <div class="note-warn"><strong>Пример расчёта.</strong> Шуруповёрт 18 В с пиковой мощностью 700 Вт: ток нагрузки I = 700 / 18 ≈ 39 А. Берём 5S2P из ячеек 21700 на 4000 мА·ч: напряжение 18,5 В, ёмкость 8 А·ч. При средней нагрузке 300 Вт время работы t = 8 × 18,5 × 0,85 / 300 ≈ 0,42 ч, то есть около 25 минут непрерывного сверления.</p></div>
+
+      <h2 id="schemes">Схемы соединения: последовательно и параллельно</h2>
+      <p>Последовательное соединение (<strong>S</strong>) складывает напряжение, параллельное (<strong>P</strong>) — ёмкость. Большинство инструментов на 18–20 В собирается по схеме 5S, ледобуры и шуруповёрты — 5S2P, самокаты — 10S–13S.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 820 250" role="img" aria-label="Последовательное и параллельное соединение ячеек">
+          <text x="20" y="26" font-size="15" font-weight="700" fill="#05344a">Последовательно (S): напряжение × Ns, ёмкость не меняется</text>
+          <g stroke="#0a7ea4" stroke-width="2.5" fill="none">
+            <rect x="40" y="52" width="110" height="46" rx="8" fill="#eef9ff"/>
+            <line x1="150" y1="75" x2="190" y2="75"/>
+            <rect x="190" y="52" width="110" height="46" rx="8" fill="#eef9ff"/>
+            <line x1="300" y1="75" x2="340" y2="75"/>
+            <rect x="340" y="52" width="110" height="46" rx="8" fill="#eef9ff"/>
+            <line x1="450" y1="75" x2="490" y2="75"/>
+            <rect x="490" y="52" width="110" height="46" rx="8" fill="#eef9ff"/>
+            <line x1="600" y1="75" x2="640" y2="75"/>
+            <rect x="640" y="52" width="110" height="46" rx="8" fill="#eef9ff"/>
+          </g>
+          <g font-size="13" fill="#05344a" text-anchor="middle">
+            <text x="95" y="80">3,7 В</text><text x="245" y="80">3,7 В</text><text x="395" y="80">3,7 В</text><text x="545" y="80">3,7 В</text><text x="695" y="80">3,7 В</text>
+            <text x="765" y="80" font-weight="700" fill="#00769b">= 18,5 В</text>
+          </g>
+          <text x="20" y="156" font-size="15" font-weight="700" fill="#05344a">Параллельно (P): ёмкость × Np, напряжение не меняется</text>
+          <g stroke="#0a7ea4" stroke-width="2.5" fill="none">
+            <rect x="40" y="180" width="110" height="38" rx="8" fill="#f0fdf4"/>
+            <rect x="40" y="222" width="110" height="20" rx="6" fill="#f0fdf4"/>
+            <line x1="20" y1="190" x2="20" y2="232"/><line x1="20" y1="190" x2="40" y2="190"/><line x1="20" y1="232" x2="40" y2="232"/>
+            <line x1="150" y1="190" x2="180" y2="190"/><line x1="150" y1="232" x2="180" y2="232"/><line x1="180" y1="180" x2="180" y2="242"/>
+          </g>
+          <g font-size="13" fill="#05344a">
+            <text x="95" y="205" text-anchor="middle">ячейка 1</text>
+            <text x="200" y="200">3,7 В 4000 мА·ч</text>
+            <text x="200" y="222">параллельно: 3,7 В 8000 мА·ч</text>
+          </g>
+        </svg>
+        <figcaption>Рис. 2. Слева сверху: 5 ячеек последовательно дают 18,5 В. Снизу: две ячейки параллельно дают ту же вольтность, но вдвое большую ёмкость.</figcaption>
+      </figure>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Схема сборки 5S2P: 10 ячеек, пять рядов по две параллельно">
+          <text x="20" y="24" font-size="15" font-weight="700" fill="#05344a">Сборка 5S2P (10 ячеек 21700): 18,5 В, 8 А·ч</text>
+          <g stroke="#0a7ea4" stroke-width="2">
+            <g fill="#eef9ff">
+              <rect x="60" y="42" width="120" height="34" rx="15"/><rect x="220" y="42" width="120" height="34" rx="15"/>
+              <rect x="60" y="88" width="120" height="34" rx="15"/><rect x="220" y="88" width="120" height="34" rx="15"/>
+              <rect x="60" y="134" width="120" height="34" rx="15"/><rect x="220" y="134" width="120" height="34" rx="15"/>
+              <rect x="60" y="180" width="120" height="34" rx="15"/><rect x="220" y="180" width="120" height="34" rx="15"/>
+              <rect x="60" y="226" width="120" height="34" rx="15"/><rect x="220" y="226" width="120" height="34" rx="15"/>
+            </g>
+            <line x1="180" y1="59" x2="220" y2="59"/><line x1="180" y1="105" x2="220" y2="105"/><line x1="180" y1="151" x2="220" y2="151"/><line x1="180" y1="197" x2="220" y2="197"/><line x1="180" y1="243" x2="220" y2="243"/>
+            <line x1="120" y1="76" x2="120" y2="88"/><line x1="120" y1="122" x2="120" y2="134"/><line x1="120" y1="168" x2="120" y2="180"/><line x1="120" y1="214" x2="120" y2="226"/>
+            <line x1="340" y1="59" x2="380" y2="59"/><line x1="340" y1="105" x2="380" y2="105"/><line x1="340" y1="151" x2="380" y2="151"/><line x1="340" y1="197" x2="380" y2="197"/><line x1="340" y1="243" x2="380" y2="243"/>
+          </g>
+          <rect x="382" y="42" width="108" height="34" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/><text x="436" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3a00">BMS 5S</text>
+          <rect x="382" y="96" width="108" height="34" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/><text x="436" y="118" text-anchor="middle" font-size="12" fill="#7c3a00">балансировка</text>
+          <rect x="382" y="150" width="108" height="34" rx="8" fill="#eef9ff" stroke="#34d3ff" stroke-width="2"/><text x="436" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#05344a">нагрузка</text>
+          <rect x="382" y="204" width="108" height="34" rx="8" fill="#eef9ff" stroke="#34d3ff" stroke-width="2"/><text x="436" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#05344a">зарядка</text>
+          <text x="20" y="290" font-size="12" fill="#4b5675">Каждый ряд — 2 ячейки параллельно (P). Пять рядов соединены последовательно (S).</text>
+        </svg>
+        <figcaption>Рис. 3. Принципиальная схема 5S2P: пять групп по две параллельные ячейки, подключённые к плате BMS.</figcaption>
+      </figure>
+
+      <h2 id="voltage">Напряжения Li-ion: таблица и процент заряда</h2>
+      <p>У литий-ионной ячейки рабочее напряжение меняется от 4,2 В (полный заряд) до 3,0 В (полный разряд). По напряжению можно примерно оценить остаток заряда.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Напряжение ячейки</th><th>Остаток заряда</th><th>Что происходит</th></tr></thead>
+          <tbody>
+            <tr><td>4,20 В</td><td>100%</td><td>Полный заряд — конец цикла CC/CV</td></tr>
+            <tr><td>4,00 В</td><td>~80%</td><td>Рабочий режим</td></tr>
+            <tr><td>3,85 В</td><td>~60%</td><td>Оптимально для хранения</td></tr>
+            <tr><td>3,70 В</td><td>~40%</td><td>Номинальное напряжение</td></tr>
+            <tr><td>3,50 В</td><td>~20%</td><td>Пора заряжать</td></tr>
+            <tr><td>3,20 В</td><td>~5%</td><td>Порог защиты BMS</td></tr>
+            <tr><td>3,00 В</td><td>0%</td><td>Предел разряда, ниже — деградация</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 260" role="img" aria-label="График кривой разряда литий-ионного аккумулятора">
+          <line x1="70" y1="20" x2="70" y2="220" stroke="#4b5675" stroke-width="1.5"/>
+          <line x1="70" y1="220" x2="730" y2="220" stroke="#4b5675" stroke-width="1.5"/>
+          <g font-size="12" fill="#4b5675" text-anchor="end">
+            <text x="62" y="28">4,2 В</text><text x="62" y="64">3,8 В</text><text x="62" y="100">3,6 В</text><text x="62" y="136">3,4 В</text><text x="62" y="172">3,2 В</text><text x="62" y="216">3,0 В</text>
+          </g>
+          <g stroke="#e3e9f4" stroke-width="1">
+            <line x1="70" y1="24" x2="730" y2="24"/><line x1="70" y1="60" x2="730" y2="60"/><line x1="70" y1="96" x2="730" y2="96"/><line x1="70" y1="132" x2="730" y2="132"/><line x1="70" y1="168" x2="730" y2="168"/>
+          </g>
+          <polyline fill="none" stroke="#0a7ea4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="70,24 160,28 250,34 340,44 430,58 520,84 600,118 660,156 700,190 730,218"/>
+          <g fill="#ffffff" stroke="#0a7ea4" stroke-width="3">
+            <circle cx="70" cy="24" r="5"/><circle cx="430" cy="58" r="5"/><circle cx="600" cy="118" r="5"/><circle cx="700" cy="190" r="5"/><circle cx="730" cy="218" r="5"/>
+          </g>
+          <g font-size="12" fill="#4b5675" text-anchor="middle">
+            <text x="110" y="242">100%</text><text x="220" y="242">80%</text><text x="330" y="242">60%</text><text x="440" y="242">40%</text><text x="550" y="242">20%</text><text x="660" y="242">5%</text><text x="722" y="242">0%</text>
+          </g>
+          <text x="400" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#05344a">Кривая разряда Li-ion (типовая)</text>
+        </svg>
+        <figcaption>Рис. 4. Основной запас энергии приходится на «полку» 3,6–3,9 В; ниже 3,3 В напряжение падает быстро.</figcaption>
+      </figure>
+
+      <h2 id="choose">Подбор аккумулятора за 5 шагов</h2>
+      <ol class="sov-steps">
+        <li><strong>Узнайте напряжение и требуемую ёмкость.</strong> Посмотрите маркировку старого аккумулятора (например, 18 В, 2,0 А·ч) или паспорт техники. Для 18 В берут Ns = 5, для 12 В — 3.</li>
+        <li><strong>Посчитайте ток нагрузки.</strong> I = P / U. Если на инструменте указана мощность 700 Вт, а напряжение 18 В — ток около 39 А; плата защиты нужна с запасом, минимум 1,5× (50–60 А).</li>
+        <li><strong>Выберите тип ячеек.</strong> 18650 — до 3000–3500 мА·ч на ячейку, 21700 — до 4000–5000 мА·ч и выше допустимый ток. Для мощного инструмента лучше 21700.</li>
+        <li><strong>Соберите схему Ns × Np.</strong> Число ячеек N = Ns × Np. Проверьте, что габариты корпуса позволяют разместить сборку и плату BMS.</li>
+        <li><strong>Проверьте результат.</strong> Расчётное время работы t = C × U × η / P должно быть не меньше вашей задачи. Если нет — увеличьте Np (добавьте параллельную ветвь).</li>
+      </ol>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Техника</th><th>Напряжение</th><th>Схема</th><th>Ёмкость</th><th>Ток BMS</th></tr></thead>
+          <tbody>
+            <tr><td>Шуруповёрт, гайковёрт</td><td>12 В / 18–20 В</td><td>3S / 5S (1P–2P)</td><td>1,5–4,0 А·ч</td><td>20–60 А</td></tr>
+            <tr><td>Ледобур</td><td>18–20 В</td><td>5S2P</td><td>4,0–8,0 А·ч</td><td>40–60 А</td></tr>
+            <tr><td>Триммер, газонокосилка</td><td>18–24 В</td><td>5S–7S</td><td>3,0–5,0 А·ч</td><td>20–30 А</td></tr>
+            <tr><td>Электросамокат</td><td>36–48 В</td><td>10S–13S</td><td>10–20 А·ч</td><td>30–60 А</td></tr>
+            <tr><td>Рация, фонарь, тепловизор</td><td>3,7–7,4 В</td><td>1S–2S</td><td>2,0–5,0 А·ч</td><td>3–10 А</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="care">Зарядка, хранение и типичные ошибки</h2>
+      <div class="tip-cards">
+        <div class="tip-card"><h3>Когда пора в ремонт</h3><p>Время работы упало в 1,5–2 раза, аккумулятор греется при зарядке, вздулся корпус, индикатор резко «скачет» или зарядка не берётся.</p></div>
+        <div class="tip-card"><h3>Как заряжать</h3><p>Только зарядным устройством с контролем тока и напряжения (CC/CV) и подходящим током. Холодный аккумулятор после мороза не ставьте на зарядку — дайте согреться.</p></div>
+        <div class="tip-card"><h3>Как хранить</h3><p>Заряд 40–60% (около 3,8 В на ячейку), температура 10–20 °C, сухо и отдельно от металла. Раз в 2–3 месяца проверяйте и подзаряжайте до 50%.</p></div>
+        <div class="tip-card"><h3>Чего не делать</h3><p>Не разряжать «в ноль», не оставлять на зарядке на сутки и больше, не ронять и не вскрывать ячейки, не смешивать старые и новые элементы в одной сборке.</p></div>
+      </div>
+
+      <div class="note-warn"><strong>Важно.</strong> Вздутые, перегретые или повреждённые ячейки опасны — их нельзя заряжать и использовать. Сдайте аккумулятор в диагностику: мы проверим ёмкость, внутреннее сопротивление и состояние платы BMS, назовём стоимость работ до начала ремонта.</div>
+
+      <h2 id="faq">Частые вопросы</h2>
+      <details><summary>Можно ли поставить аккумулятор большей ёмкости?</summary><p>Да, если совпадают напряжение, типоразмер ячеек и плата BMS выдерживает ток нагрузки. Ёмкость возрастёт, а время работы увеличится.</p></details>
+      <details><summary>Почему аккумулятор вздулся?</summary><p>Чаще всего из-за старения, перезаряда, переразряда или перегрева. Вздутый аккумулятор использовать нельзя — нужна диагностика и замена ячеек.</p></details>
+      <details><summary>Сколько служит литий-ионный аккумулятор?</summary><p>Обычно 300–800 циклов заряда-разряда или 2–5 лет. Срок сокращают мороз, глубокий разряд и хранение полностью заряженным.</p></details>
+      <details><summary>Сколько стоит диагностика и консультация?</summary><p>Диагностика — от 500 ₽ в зависимости от сложности. Консультация платная — или читайте полезные советы на сайте.</p></details>
+
+      <div class="cta-box">
+        <p><strong>Диагностика — от 500 ₽ (в зависимости от сложности), выезд по Нижневартовску.</strong></p>
+        <p>Скажете модель и напряжение — подскажем, какая сборка подойдёт. Консультация платная — или читайте полезные советы на сайте.</p>
+        <p class="big-phone"><a href="tel:+79129381732">+7 912 938-17-32</a></p>
+        <div class="messengers">
+          <a class="btn btn-primary" href="https://wa.me/79129381732" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://t.me/+79129381732" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 ТЭСЛА-НВ · Нижневартовск · ремонт аккумуляторов, электрооборудования и электроники · Владелец — Анатолий Сергеев</p>
+    <p><a href="/">На главную</a> · <a href="/sovety/">Полезные советы</a> · <a href="https://vk.com/club243682728" target="_blank" rel="noopener">ВКонтакте</a> · <a href="https://ok.ru/group/70000060931200" target="_blank" rel="noopener">Одноклассники</a></p>
+  </div>
+<p class="site-owner">Сайт tesla-nv.ru принадлежит Сергееву Анатолию Анатольевичу (самозанятый, ИНН 860332545008) — мастеру техцентра «ТЭСЛА-НВ».</p></footer>
+
+</body>
+</html>
