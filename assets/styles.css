@@ -38,8 +38,8 @@ body{background:radial-gradient(60% 42% at 50% 104%,rgba(70,130,250,.55),transpa
 body::before{background:url("bg-logo.svg") center/1200px auto repeat;opacity:1;}
 .hero{background:radial-gradient(60% 40% at 50% 110%,rgba(70,130,250,.5),transparent 70%),radial-gradient(40% 30% at 90% -10%,rgba(0,150,220,.35),transparent 70%),url("bg-logo.svg") center/1200px auto repeat,linear-gradient(180deg,#00112b 0%,#002646 30%,#01325a 55%,#0b3f80 85%,#1a4a9c 100%);}
 /* ===== ФОН «НЕЙРОСВЯЗИ + ВСПЫШКИ СИГНАЛОВ» (20.12.2026, сгенерирован под логотип) ===== */
-body::before{background:url("bg-neuro.jpg") center/cover no-repeat;opacity:1;}
-.hero{background:radial-gradient(60% 40% at 50% 110%,rgba(70,130,250,.35),transparent 70%),linear-gradient(180deg,rgba(0,17,43,.82) 0%,rgba(0,38,70,.62) 45%,rgba(0,53,90,.42) 100%),url("bg-neuro.jpg") center/cover no-repeat;}
+body::before{background:url("bg-neuro.webp") center/cover no-repeat;opacity:1;}
+.hero{background:radial-gradient(60% 40% at 50% 110%,rgba(70,130,250,.35),transparent 70%),linear-gradient(180deg,rgba(0,17,43,.82) 0%,rgba(0,38,70,.62) 45%,rgba(0,53,90,.42) 100%),url("bg-neuro.webp") center/cover no-repeat;}
 
 /* CTA MAX/VK + B2B (29.12.2026) */
 .btn-max{background:linear-gradient(92deg,#9a6bff 0%,#7b45f0 60%,#6633d6 100%);color:#fff;box-shadow:0 0 22px rgba(140,90,255,.45),0 6px 18px rgba(0,0,0,.32);}
@@ -60,3 +60,20 @@ body::before{background:url("bg-neuro.jpg") center/cover no-repeat;opacity:1;}
 .b2b .chips{margin:0 0 18px;}
 .b2b-actions{display:flex;flex-wrap:wrap;gap:10px;}
 @media(max-width:1024px){.header-cta{display:none;}}
+
+/* Похожие услуги + форма заявки (29.12.2026) */
+.related-block{margin-top:34px;padding-top:26px;border-top:1px solid rgba(120,170,255,.22);}
+.related-block h2{margin:0 0 14px;font-size:24px;}
+.related-block .chips{margin:0;}
+.lead-form{margin-top:34px;padding:28px;border-radius:var(--radius);background:radial-gradient(520px 240px at 92% 0%,rgba(123,69,240,.22),transparent 60%),radial-gradient(420px 220px at 4% 100%,rgba(56,112,229,.28),transparent 60%),linear-gradient(160deg,rgba(10,46,86,.92),rgba(4,28,58,.88));border:1px solid rgba(127,196,255,.42);box-shadow:0 12px 34px rgba(0,0,0,.4),0 0 26px rgba(77,148,255,.16);}
+.lead-form h2{margin:0 0 8px;font-size:24px;}
+.lead-form>p{margin:0 0 16px;color:#cfe0f8;font-size:15px;}
+.lf{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.lf input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(127,196,255,.35);background:rgba(0,18,38,.72);color:#eaf2ff;font-size:15px;font-family:inherit;}
+.lf input::placeholder{color:#8ea6c8;}
+.lf input:focus{outline:none;border-color:#7fc4ff;box-shadow:0 0 0 3px rgba(77,148,255,.22);}
+.lf input[name="model"]{grid-column:1 / -1;}
+.lf button{grid-column:1 / -1;justify-self:start;}
+.lf-note{grid-column:1 / -1;margin:0;font-size:12px;color:#8fa7c9;}
+.lf-status{grid-column:1 / -1;margin:0;font-size:14px;color:#9fe0ff;min-height:18px;}
+@media(max-width:640px){.lf{grid-template-columns:1fr;}}
