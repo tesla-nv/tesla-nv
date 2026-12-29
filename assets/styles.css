@@ -40,3 +40,23 @@ body::before{background:url("bg-logo.svg") center/1200px auto repeat;opacity:1;}
 /* ===== ФОН «НЕЙРОСВЯЗИ + ВСПЫШКИ СИГНАЛОВ» (20.12.2026, сгенерирован под логотип) ===== */
 body::before{background:url("bg-neuro.jpg") center/cover no-repeat;opacity:1;}
 .hero{background:radial-gradient(60% 40% at 50% 110%,rgba(70,130,250,.35),transparent 70%),linear-gradient(180deg,rgba(0,17,43,.82) 0%,rgba(0,38,70,.62) 45%,rgba(0,53,90,.42) 100%),url("bg-neuro.jpg") center/cover no-repeat;}
+
+/* CTA MAX/VK + B2B (29.12.2026) */
+.btn-max{background:linear-gradient(92deg,#9a6bff 0%,#7b45f0 60%,#6633d6 100%);color:#fff;box-shadow:0 0 22px rgba(140,90,255,.45),0 6px 18px rgba(0,0,0,.32);}
+.btn-max:hover{background:linear-gradient(92deg,#ab82ff 0%,#8a58ff 60%,#7444e6 100%);box-shadow:0 0 28px rgba(140,90,255,.6);}
+.btn-vk{background:linear-gradient(92deg,#2b8bff 0%,#0f6be0 100%);color:#fff;box-shadow:0 0 22px rgba(43,139,255,.4),0 6px 18px rgba(0,0,0,.3);}
+.btn-vk:hover{background:linear-gradient(92deg,#4a9dff 0%,#1f7bf0 100%);box-shadow:0 0 28px rgba(43,139,255,.55);}
+.header-cta{display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.header-cta .btn{padding:8px 12px;font-size:12px;border-radius:10px;font-weight:700;}
+.header-inner{gap:14px;}
+.main-nav{gap:16px;}
+.hero-note{margin:10px 0 0;font-size:14px;color:#a9c6ea;}
+.b2b{padding:28px;border-radius:var(--radius);background:radial-gradient(600px 260px at 92% 0%,rgba(123,69,240,.26),transparent 60%),radial-gradient(520px 240px at 4% 100%,rgba(56,112,229,.3),transparent 60%),linear-gradient(160deg,rgba(10,46,86,.9),rgba(4,28,58,.86));border:1px solid rgba(127,196,255,.42);box-shadow:0 12px 34px rgba(0,0,0,.4),0 0 26px rgba(77,148,255,.18);}
+.b2b h2{margin:0 0 10px;}
+.b2b>p{margin:0 0 16px;color:#cfe0f8;max-width:760px;}
+.b2b ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;}
+.b2b li{position:relative;padding-left:26px;color:#dbe7fb;font-size:16px;}
+.b2b li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:2px solid #7fc4ff;border-bottom:2px solid #7fc4ff;transform:rotate(-45deg);}
+.b2b .chips{margin:0 0 18px;}
+.b2b-actions{display:flex;flex-wrap:wrap;gap:10px;}
+@media(max-width:1024px){.header-cta{display:none;}}
